@@ -1,60 +1,121 @@
-body{
+body,html{
   margin:0;
-  height:100vh;
+  height:100%;
   overflow:hidden;
-  font-family:sans-serif;
-  background:linear-gradient(135deg,#ffd6e7,#e0c3fc,#c9f0ff);
-  display:flex;
-  justify-content:center;
-  align-items:center;
-}
-
-.card{
-  width:90%;
-  max-width:350px;
-  background:rgba(255,255,255,0.2);
-  backdrop-filter:blur(10px);
-  border-radius:20px;
-  padding:20px;
-  text-align:center;
+  background:black;
+  font-family:Arial;
   color:white;
 }
 
-.card img{
-  width:150px;
-  height:150px;
-  object-fit:cover;
-  border-radius:20px;
-  margin-bottom:10px;
-  border:3px solid white;
+/* progress bar */
+.progress{
+  position:absolute;
+  top:0;
+  left:0;
+  height:4px;
+  width:0%;
+  background:#ff4d88;
+  transition:width 3.5s linear;
+  z-index:10;
 }
 
-button{
-  padding:10px 20px;
+.scene{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  position:relative;
+}
+
+.step{
+  position:absolute;
+  opacity:0;
+  transform:scale(0.95);
+  transition:opacity 1s ease, transform 1s ease;
+}
+
+.step.active{
+  opacity:1;
+  transform:scale(1);
+}
+
+img{
+  max-width:80%;
+  border-radius:20px;
+}
+
+.caption{
+  margin-top:10px;
+  font-size:18px;
+}
+
+.text{
+  font-size: 18px;
+  max-width: 85%;
+  line-height: 1.8;
+  text-align: center;
+  padding: 10px;
+}
+
+/* typing effect */
+.typing{
+  overflow:hidden;
+  white-space:nowrap;
+  border-right:2px solid white;
+  width:0;
+  animation:typing 2s steps(30,end) forwards;
+}
+
+@keyframes typing{
+  from{width:0}
+  to{width:100%}
+}
+
+/* hearts */
+.heart{
+  position: fixed;
+  bottom: -20px;
+  color: #ff4d88;
+  font-size: 20px;
+  animation: rise 6s linear forwards;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+@keyframes rise{
+  0%{transform:translateY(100vh);opacity:1;}
+  100%{transform:translateY(-10vh);opacity:0;}
+}
+
+/* button */
+.musicBtn{
+  position:absolute;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:10px 18px;
   border:none;
   border-radius:20px;
   background:#ff4d88;
   color:white;
 }
-
-.hidden{display:none;}
-
-.heart{
-  position:absolute;
-  color:#ff4d88;
-  animation:float 8s linear infinite;
+body{
+  position: relative;
+  overflow: hidden;
 }
-
-@keyframes float{
-  from{transform:translateY(100vh);}
-  to{transform:translateY(-10vh);}
-} 
-.musicBtn{
-  margin-top:10px;
-  padding:8px 15px;
-  border:none;
+@keyframes rise{
+  0%{
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100%{
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+img{
+  max-width:80%;
   border-radius:20px;
-  background:#ffffffaa;
-  color:#ff4d88;
-  font-weight:bold;
+  box-shadow:0 10px 25px rgba(0,0,0,0.6);
+  object-fit:cover;
 }
