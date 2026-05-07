@@ -1,0 +1,60 @@
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  font-family:sans-serif;
+  background:linear-gradient(135deg,#ffd6e7,#e0c3fc,#c9f0ff);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.card{
+  width:90%;
+  max-width:350px;
+  background:rgba(255,255,255,0.2);
+  backdrop-filter:blur(10px);
+  border-radius:20px;
+  padding:20px;
+  text-align:center;
+  color:white;
+}
+
+.card img{
+  width:150px;
+  height:150px;
+  object-fit:cover;
+  border-radius:20px;
+  margin-bottom:10px;
+  border:3px solid white;
+}
+
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#ff4d88;
+  color:white;
+}
+
+.hidden{display:none;}
+
+.heart{
+  position:absolute;
+  color:#ff4d88;
+  animation:float 8s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(100vh);}
+  to{transform:translateY(-10vh);}
+} 
+.musicBtn{
+  margin-top:10px;
+  padding:8px 15px;
+  border:none;
+  border-radius:20px;
+  background:#ffffffaa;
+  color:#ff4d88;
+  font-weight:bold;
+}
